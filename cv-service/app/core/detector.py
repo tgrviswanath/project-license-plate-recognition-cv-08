@@ -19,8 +19,11 @@ VEHICLE_CLASSES = {"car", "truck", "bus", "motorcycle"}
 def _get_model():
     global _model
     if _model is None:
-        from ultralytics import YOLO
-        _model = YOLO(settings.YOLO_MODEL)
+        try:
+            from ultralytics import YOLO
+            _model = YOLO(settings.YOLO_MODEL)
+        except Exception as e:
+            raise FileNotFoundError(f"License plate detection model unavailable: {e}")
     return _model
 
 
